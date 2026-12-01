@@ -41,8 +41,8 @@ async function submit() {
 }
 
 function loginWithGoogle() {
-    // Redirect to backend OAuth endpoint
-    window.location.href = '/api/auth/google';
+    // Redirect to backend OAuth endpoint (Vercel frontend → Railway backend)
+    window.location.href = `${import.meta.env.VITE_BACKEND_URL}/api/auth/google`;
 }
 </script>
 
