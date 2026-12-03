@@ -1,0 +1,24 @@
+{
+    auto_https off
+}
+
+:{$PORT:8080} {
+    root * /srv
+    encode gzip
+
+    handle /api/* {
+        reverse_proxy {$BACKEND_URL} {
+            header_up Host {upstream_hostport}
+        }
+    }
+    handle /sanctum/* {
+        reverse_proxy {$BACKEND_URL} {
+            header_up Host {upstream_hostport}
+        }
+    }
+
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+}
