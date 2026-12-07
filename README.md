@@ -33,11 +33,6 @@ cd backend
 cp .env.example .env        # lewati kalau .env sudah ada
 php artisan key:generate    # hanya kalau .env baru
 
-# Konfigurasi Google OAuth (opsional, untuk login Google)
-# Isi GOOGLE_CLIENT_ID & GOOGLE_CLIENT_SECRET di .env
-# Redirect URI sudah di set di config/service.php. 
-# Jika masih tidak bisa, tambah Redirect URI={APP_URL}/api/auth/google/callback di .env
-
 php artisan migrate --seed
 php artisan serve
 ```
@@ -58,8 +53,6 @@ php artisan serve
 | `Class "Laravel\Sanctum\SanctumServiceProvider" not found` | `composer install` (vendor hilang) |
 | `No application encryption key has been specified` | `php artisan key:generate` |
 | Migration gagal: `SQLSTATE[HY000]: General error: 1 no such table` | `php artisan migrate:fresh --seed` (reset DB) |
-| Google OAuth: `Error 400: redirect_uri_mismatch` | Pastikan `GOOGLE_REDIRECT_URI` di `.env` sama persis di Google Cloud Console (termasuk trailing slash) |
-| Google OAuth: `invalid_client` | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` salah atau project Google Cloud tidak aktif |
 | `SESSON_DOMAIN` error di production | Set `SESSION_DOMAIN=.domain.com` dan `SESSION_SECURE_COOKIE=true` |
 | Cookie tidak terkirim (Safari/Incognito) | Pastikan `SESSION_SECURE_COOKIE=true` di HTTPS, `SANCTUM_STATEFUL_DOMAINS` benar |
 
@@ -72,7 +65,7 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173`, login dengan akun di atas **atau** klik "Continue with Google".
+Buka `http://localhost:5173`, login dengan akun di atas.
 
 #### Troubleshooting Frontend
 
@@ -80,7 +73,6 @@ Buka `http://localhost:5173`, login dengan akun di atas **atau** klik "Continue 
 |---|---|
 | Login 502 / "Cannot reach server" | `VITE_BACKEND_URL=http://127.0.0.1:8000` (bukan `localhost`), restart `npm run dev` |
 | CSRF token mismatch / 419 | Hapus cookie `XSRF-TOKEN` & `laravel_session`, reload halaman |
-| "Continue with Google" redirect ke halaman putih | `GOOGLE_CLIENT_ID` belum di-set di backend `.env` |
 | Logout lalu login lagi gagal | Hard refresh (Ctrl+Shift+R) — cache service worker |
 | Hot reload tidak jalan | `npm run dev -- --force` atau cek port 5173 tidak dipakai lain |
 | TypeScript error di `import.meta.env` | Restart TS server di VS Code (Cmd+Shift+P → "TypeScript: Restart TS Server") |
