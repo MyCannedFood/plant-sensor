@@ -35,6 +35,12 @@ export function useAuth() {
         return user.value;
     }
 
+    async function register(credentials) {
+        user.value = await authApi.register(credentials);
+
+        return user.value;
+    }
+
     async function logout() {
         try {
             await authApi.logout();
@@ -58,6 +64,7 @@ export function useAuth() {
         isLoggedIn: computed(() => !!user.value),
         resolveUser,
         login,
+        register,
         logout,
         forget,
     };

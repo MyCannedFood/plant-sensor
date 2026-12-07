@@ -8,6 +8,7 @@ import { http } from './http';
 export const authApi = {
     me: () => http.get('/api/user').then((r) => r.data),
     login: (credentials) => http.post('/api/login', credentials).then((r) => r.data),
+    register: (credentials) => http.post('/api/register', credentials).then((r) => r.data),
     logout: () => http.post('/api/logout'),
 };
 

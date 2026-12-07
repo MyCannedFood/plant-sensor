@@ -67,6 +67,11 @@ async function submit() {
 
             <button type="submit" class="save-btn" :disabled="busy">{{ busy ? 'Signing in…' : 'Sign in' }}</button>
 
+            <p class="auth-hint">
+                Don't have an account?
+                <router-link :to="{ name: 'register', query: route.query.redirect ? { redirect: route.query.redirect } : {} }" class="auth-link">Create an account</router-link>
+            </p>
+
         </form>
     </div>
 </template>
